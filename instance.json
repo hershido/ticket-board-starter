@@ -1,0 +1,11 @@
+{
+  "_help": "Everything personal about this ticket board. Change it to yours (see SETUP.md). Ids are lowercase single words that bots use; once tickets exist, don't rename an id or a prefix.",
+  "owner": { "name": "Alex" },
+  "timeZone": "Asia/Jerusalem",
+  "triage": { "owner": "helper", "name": "Inbox", "prefix": "INB" },
+  "bots": [
+    { "id": "helper", "name": "Helper", "prefix": "HLP" },
+    { "id": "chef", "name": "Chef", "prefix": "CHF" }
+  ],
+  "migrationActor": false
+}

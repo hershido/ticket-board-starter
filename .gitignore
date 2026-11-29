@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.log
+firebase-debug.log*
+firestore-debug.log*
+.firebase/
+web/public/js/
+migration/
+.env.*
+!.env.example

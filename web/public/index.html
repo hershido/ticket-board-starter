@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151515" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Tickets">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tickets</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/icon-180.png">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <script>
+    // One home for the app: the web.app address forwards to firebaseapp.com (Google sign-in returns there).
+    if (location.hostname.endsWith('.web.app')) location.replace('https://' + location.hostname.replace(/\.web\.app$/, '.firebaseapp.com') + location.pathname + location.hash);
+    // A ticket link opened from another app (Notes, Slack) lands in a Chrome tab. On a Mac with the
+    // "Ticket Links" helper (scripts/mac-link-helper), hand it to the helper so it opens in the installed app,
+    // and the helper then closes this tab. Without the helper nothing happens and the ticket shows here.
+    (function () {
+      var m = location.hash.match(/^#\/t\/([A-Za-z0-9-]+)$/);
+      var standalone = matchMedia('(display-mode: standalone)').matches;
+      var mac = /Mac/.test(navigator.platform) && !('ontouchend' in document);
+      if (!m || standalone || !mac || history.length > 1) return;
+      // Mark this tab so the helper can close it after the app opens (the app window never has this mark).
+      history.replaceState(null, '', '/?from=link' + location.hash);
+      location.href = 'ticketboard://t/' + m[1];
+    })();
+  </script>
+  <div id="app"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

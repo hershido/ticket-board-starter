@@ -1,0 +1,77 @@
+{
+  "_help": "The fleet the tests run against. Keep it as is; your own settings live in instance.json at the repo root.",
+  "owner": {
+    "name": "Ido",
+    "_note": "The person the board belongs to. Internally always the actor id \"ido\", and \"wait-ido\" means waiting on this person."
+  },
+  "timeZone": "Asia/Jerusalem",
+  "triage": {
+    "owner": "odi",
+    "name": "Triage",
+    "prefix": "TRI"
+  },
+  "bots": [
+    {
+      "id": "odi",
+      "name": "Odi",
+      "prefix": "ODI"
+    },
+    {
+      "id": "errol",
+      "name": "Errol",
+      "prefix": "ERR"
+    },
+    {
+      "id": "fader",
+      "name": "Fader",
+      "prefix": "FAD"
+    },
+    {
+      "id": "peter",
+      "name": "Peter",
+      "prefix": "PET"
+    },
+    {
+      "id": "bookert",
+      "name": "Booker T",
+      "prefix": "BKT"
+    },
+    {
+      "id": "billy",
+      "name": "Billy",
+      "prefix": "BIL"
+    },
+    {
+      "id": "pasha",
+      "name": "Pasha",
+      "prefix": "PAS"
+    },
+    {
+      "id": "dose",
+      "name": "Dose",
+      "prefix": "DOS"
+    },
+    {
+      "id": "kiddo",
+      "name": "Kiddo",
+      "prefix": "KID"
+    },
+    {
+      "id": "tempo",
+      "name": "Tempo",
+      "prefix": "TMP"
+    },
+    {
+      "id": "pixel",
+      "name": "Pixel",
+      "prefix": "PIX"
+    },
+    {
+      "id": "sorter",
+      "name": "Sorter",
+      "readOnly": true,
+      "_note": "Read-only helper: can look but never write, so it has no board."
+    }
+  ],
+  "migrationActor": true
+}

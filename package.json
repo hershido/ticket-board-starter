@@ -1,0 +1,41 @@
+{
+  "name": "ticket-board",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.web.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.web.json --noEmit",
+    "dev": "tsx watch src/main.ts",
+    "start": "node dist/src/main.js",
+    "seed": "tsx scripts/seed.ts",
+    "test": "firebase emulators:exec --only firestore --project demo-ticket-board \"vitest run\"",
+    "test:watch": "vitest",
+    "deploy": "firebase deploy --only functions,firestore",
+    "restore": "tsx scripts/restore.ts",
+    "smoke": "tsx scripts/smoke.ts",
+    "build:web": "tsc -p tsconfig.web.json",
+    "dev:ui": "npm run build:web && INSTANCE_FILE=test/instance.json firebase emulators:exec --only firestore,auth --project demo-ticket-board \"tsx scripts/dev-ui.ts\"",
+    "calendar:backfill": "tsx scripts/calendar-backfill.ts",
+    "doorbell": "tsx scripts/doorbell.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "express": "^5.3.0",
+    "firebase-admin": "^13.10.0",
+    "firebase-functions": "^7.4.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^20.19.43",
+    "firebase-tools": "^15.35.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12"
+  },
+  "main": "dist/src/functions.js"
+}

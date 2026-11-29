@@ -1,0 +1,18 @@
+#!/bin/sh
+# Turn ticketboard://t/PIX-1 (or ticketboard://PIX-1) into the board's page and open it in the installed app.
+id=$(printf '%s' "$1" | sed -E 's#^ticketboard://(t/)?##; s#/+$##' | tr -cd 'A-Za-z0-9-')
+url="__ORIGIN__/#/"
+[ -n "$id" ] && url="__ORIGIN__/#/t/$id"
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --profile-directory="__PROFILE__" --app-id=__APPID__ \
+  --app-launch-url-for-shortcuts-menu-item="$url" >/dev/null 2>&1 &
+
+# Close the Chrome tab that handed us this link (marked with ?from=link). The app window is never marked.
+sleep 1
+osascript -e 'tell application "Google Chrome"
+  repeat with w in windows
+    repeat with t in (tabs of w)
+      if URL of t starts with "__ORIGIN__/?from=link" then close t
+    end repeat
+  end repeat
+end tell' >/dev/null 2>&1 &

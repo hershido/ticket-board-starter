@@ -1,0 +1,10 @@
+rules_version = '2';
+// No client reads or writes Firestore directly. The server (admin SDK)
+// enforces every rule in.ts.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
