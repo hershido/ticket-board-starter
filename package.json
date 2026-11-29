@@ -37,5 +37,6 @@
     "typescript": "^7.0.2",
     "vitest": "^4.1.12"
   },
-  "main": "dist/src/functions.js"
+  "main": "dist/src/functions.js",
+  "license": "MIT"
 }
